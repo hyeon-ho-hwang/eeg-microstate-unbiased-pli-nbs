@@ -58,10 +58,24 @@ workbook = compute_microstate_unbiased_pli2(groupDir);
 ## Estimation and interpretation
 
 - **Temporal features**. Following Supplement S2.4, each labeled run contributes to mean duration in milliseconds and appearances per labeled second. Coverage is a percentage. A zero label interrupts a run and is excluded from labeled time. Boundary runs count at their observed lengths. This choice can shorten mean durations compared with routines that discard incomplete endpoint runs. Avoid mixing extraction conventions.
-- **Connectivity**. Filter the continuous 90-second segment separately at 4–8, 8–12 and 12–30 Hz. Compute boundary-extended Hilbert phases before pooling by class (pp. 6–8 and Supplement S3). For signed lags $x_t = \operatorname{sign}(\sin(\Delta\phi_t))$, the raw estimate is $[(\sum x_t)^2-\sum x_t^2]/[N(N-1)]$ for $N\ge2$. The inferential matrix truncates this estimate at zero. Truncation can introduce positive bias, and temporal dependence limits the interpretation of finite-sample unbiasedness. Review low occupancy flags.
+- **Connectivity**. Filter the continuous 90-second segment separately at 4–8, 8–12 and 12–30 Hz. Compute boundary-extended Hilbert phases before pooling by class (pp. 6–8 and Supplement S3). For signed lags $x_t = \mathrm{sign}(\sin(\Delta\phi_t))$, the raw estimate is $[(\sum x_t)^2-\sum x_t^2]/[N(N-1)]$ for $N\ge2$. The inferential matrix truncates this estimate at zero. Truncation can introduce positive bias, and temporal dependence limits the interpretation of finite-sample unbiasedness. Review low occupancy flags.
 - **Inference**. Education-adjusted Freedman–Lane tests use 10,000 permutations. Benjamini–Hochberg adjustments cover the 15 temporal tests and, separately, all performed pairwise tests after omnibus screening. Network inference uses all 1,891 edges in each of 15 conditions with common permutation indices. Supplement S4.3 defines components by parametric edge p < 0.01 and measures their extent by edge count. Fisher nonparametric combination pools five state statistics per band. Maximum-statistic correction covers the three primary band tests. Only bands with corrected p < 0.05 proceed to localization. The same strict cutoff applies to the subsequent family-wise tests. Component and edge post hoc tests each correct across the selected masks and six contrasts. These explanatory comparisons condition on masks selected on the same data. Check residual exchangeability, design rank and group-by-education diagnostics.
 - **Scope**. Cohort construction, demographic comparisons, model selection and clinical partial correlations with exploratory bootstrap analyses (pp. 8–9 and Supplement S4.4) are outside these functions. Synthetic checks cannot establish replication of the article's effect sizes or significance. The article's data availability statement directs requests to the corresponding authors, subject to institutional and ethical restrictions.
 
-## Citation and license
+## Citation
 
-Cite the [article](https://doi.org/10.1007/s00406-026-02441-5) using [CITATION.cff](CITATION.cff). The original code carries the [MIT license](LICENSE). The adapted PadSignal and PaddedHilbert functions retain separate licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+```bibtex
+@article{hwang2027microstate,
+  author  = {Hwang, Hyeon-Ho and Choi, Kang-Min and Yang, Chaeyeon and Kim, Seunghu and Kim, Sungkean and Lee, Seung-Hwan},
+  title   = {Shared and distinct {EEG} microstate patterns and functional connectivity in major depressive disorder, bipolar disorder, and schizophrenia},
+  journal = {European Archives of Psychiatry and Clinical Neuroscience},
+  year    = {2027},
+  volume  = {277},
+  pages   = {17},
+  doi     = {10.1007/s00406-026-02441-5}
+}
+```
+
+## License
+
+The [MIT License](LICENSE) covers the repository's original code. The adapted `PadSignal` and `PaddedHilbert` functions retain separate BSD licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). External software, the publication, and the study data retain their respective terms. See [CITATION.cff](CITATION.cff).
