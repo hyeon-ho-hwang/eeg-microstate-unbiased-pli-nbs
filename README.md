@@ -1,6 +1,6 @@
 # Resting-state EEG microstates, squared PLI and network-based inference
 
-These MATLAB functions implement selected EEG methods from [Hwang et al., European Archives of Psychiatry and Clinical Neuroscience 277, article 17 (2027)](https://doi.org/10.1007/s00406-026-02441-5). They compare healthy controls (HC) and groups with major depressive disorder (MDD), bipolar disorder (BD) and schizophrenia (SZ). They have not been validated for clinical decisions.
+These MATLAB functions implement selected EEG methods from [Hwang et al., European Archives of Psychiatry and Clinical Neuroscience 277(1), article 17 (2027, published online 15 December 2026)](https://doi.org/10.1007/s00406-026-02441-5). They compare healthy controls (HC) and groups with major depressive disorder (MDD), bipolar disorder (BD) and schizophrenia (SZ). They have not been validated for clinical decisions.
 
 The [related 2025 study](https://doi.org/10.1139/jpn-25-0078) used four classes (A, B, C and E), 50 randomly sampled two-second epochs per class and conventional PLI. This repository addresses the five-class study using pooled squared PLI.
 
@@ -71,6 +71,7 @@ workbook = compute_microstate_unbiased_pli2(groupDir);
   journal = {European Archives of Psychiatry and Clinical Neuroscience},
   year    = {2027},
   volume  = {277},
+  number  = {1},
   pages   = {17},
   doi     = {10.1007/s00406-026-02441-5}
 }

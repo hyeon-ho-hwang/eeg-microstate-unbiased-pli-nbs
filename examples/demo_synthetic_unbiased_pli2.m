@@ -34,6 +34,17 @@ assert(isequal(q, pooled_unbiased_pli2(phases, 'unbiased_pli2_nonneg', 1)));
 assert(known(1,2) == 0 && raw.unbiased_pli2_raw(1,2) == -1);
 known = pooled_unbiased_pli2([pi/2 0; pi/2 0; 0 0]);
 assert(abs(known(1,2) - 1/3) < 1e-14);
+for precision = ["double","single"]
+    a = cast(pi,precision);
+    for lag = [0, a, -a, 2*a, -2*a]
+        [qTie, rawTie] = pooled_unbiased_pli2(repmat([lag 0],5,1));
+        assert(qTie(1,2) == 0 && rawTie.raw_pooled_pli(1,2) == 0);
+    end
+    for lag = [a-eps(a),a+eps(a)]
+        qNear = pooled_unbiased_pli2(repmat([lag 0],5,1));
+        assert(qNear(1,2) == 1);
+    end
+end
 invalid = pooled_unbiased_pli2([pi/2 0; NaN 0]);
 assert(isnan(invalid(1,2)));
 temporal = microstate_temporal_features([1 1 0 1 2 2 3 3 4 4 5 5], 100);

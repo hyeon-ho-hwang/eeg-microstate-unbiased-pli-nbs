@@ -8,6 +8,7 @@ function [primaryMat, metrics, stats] = pooled_unbiased_pli2(phaseData, primaryM
     validateattributes(pairBlockSize, {'numeric'}, {'scalar','finite','positive','integer'});
     [nTime, nChan] = size(phaseData);
     if nChan < 2, error('At least two phase columns are required.'); end
+    phasePi = double(cast(pi,'like',phaseData));
     phaseData = double(phaseData);
 
     rawPLI = nan(nChan, nChan);
@@ -42,6 +43,9 @@ function [primaryMat, metrics, stats] = pooled_unbiased_pli2(phaseData, primaryM
 
         dPhi = phaseData(:, chI) - phaseData(:, chJ);
         x = sign(sin(dPhi));
+        % Exact multiples of pi contribute zero. Compare directly so the
+        % closest nonzero lags stay distinct, even at the phase boundaries.
+        x(isfinite(dPhi) & dPhi == round(dPhi ./ phasePi) .* phasePi) = 0;
 
         valid = isfinite(x);
         n = sum(valid, 1);
