@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the associated publication when referencing this software."
+title: "Five-Class Resting-State EEG Microstate Analysis, Finite-Sample-Unbiased Squared PLI, and Hierarchical Permutation NBS"
+type: software
+authors:
+  - family-names: Hwang
+    given-names: Hyeon-Ho
+license: MIT
+preferred-citation:
+  type: article
+  title: "Shared and distinct EEG microstate patterns and functional connectivity in major depressive disorder, bipolar disorder, and schizophrenia"
+  authors:
+    - family-names: Hwang
+      given-names: Hyeon-Ho
+    - family-names: Choi
+      given-names: Kang-Min
+    - family-names: Yang
+      given-names: Chaeyeon
+    - family-names: Kim
+      given-names: Seunghu
+    - family-names: Kim
+      given-names: Sungkean
+    - family-names: Lee
+      given-names: Seung-Hwan
+  journal: "European Archives of Psychiatry and Clinical Neuroscience"
+  year: 2027
+  volume: 277
+  start: "17"
+  doi: "10.1007/s00406-026-02441-5"
