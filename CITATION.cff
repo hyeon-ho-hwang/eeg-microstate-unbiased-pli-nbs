@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the associated publication when referencing this software."
-title: "Five-Class Resting-State EEG Microstate Analysis, Finite-Sample-Unbiased Squared PLI, and Hierarchical Permutation NBS"
+title: "Five-Class Resting-State EEG Microstate Analysis, Bias-Corrected Squared PLI Truncated at Zero, and Hierarchical Permutation NBS"
 type: software
 authors:
   - family-names: Hwang
